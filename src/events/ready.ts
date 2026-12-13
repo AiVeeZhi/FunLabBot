@@ -38,7 +38,8 @@ const event: BotEvent<Events.ClientReady> = {
 				await client.destroy();
 				console.log('Discord client destroyed.');
 				process.exit(exitCode);
-			} catch (error) {
+			}
+			catch (error) {
 				console.error('Error during shutdown:', error);
 				process.exit(1);
 			}

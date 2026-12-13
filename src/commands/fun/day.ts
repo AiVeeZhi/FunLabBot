@@ -43,7 +43,7 @@ function getRandomWednesdayURL(): string {
 
 const command: Command = {
 	global: true,
-	data: new SlashCommandBuilder().setName('day').setDescription("Return today's day"),
+	data: new SlashCommandBuilder().setName('day').setDescription('Return today\'s day'),
 	async execute(interaction: ChatInputCommandInteraction): Promise<void> {
 		const dayOfWeekName = new Date().toLocaleString('en-US', { weekday: 'long' });
 		console.log(`Day is ${dayOfWeekName}`);
@@ -51,7 +51,8 @@ const command: Command = {
 		if (dayOfWeekName.toUpperCase() === WEDNESDAY) {
 			const url = getRandomWednesdayURL();
 			await interaction.reply(`It's ${WEDNESDAY} my dudes!\n${url}`);
-		} else {
+		}
+		else {
 			await interaction.reply(`Today is ${dayOfWeekName}`);
 		}
 	},

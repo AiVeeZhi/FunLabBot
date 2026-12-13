@@ -14,7 +14,8 @@ export async function getAnnouncementChannel(
 		try {
 			const channel = await guild.channels.fetch(eventChannel.channelId);
 			if (channel) return channel;
-		} catch (error) {
+		}
+		catch (error) {
 			console.error(
 				`Failed to fetch channel ${eventChannel.channelId} for guild ${guild.id}:`,
 				error,
@@ -45,7 +46,8 @@ export async function setAnnouncementChannel(
 		);
 		console.log(`Successfully updated db: ${result}`);
 		return true;
-	} catch (error) {
+	}
+	catch (error) {
 		console.error(
 			`Error updating Notification Channel ${channel.id} for guild ${guild.id}:`,
 			error,

@@ -35,14 +35,15 @@ const command: Command = {
 		}
 
 		const channel = interaction.options.getChannel('channel', true);
-        const channelName = channel.name ?? channel.id;
+		const channelName = channel.name ?? channel.id;
 
 		if (await setAnnouncementChannel(interaction.guild, channel)) {
 			await interaction.reply({
 				content: `Successfully set notification channel to: ${channelName}`,
 				flags: MessageFlags.Ephemeral,
 			});
-		} else {
+		}
+		else {
 			await interaction.reply({
 				content: `There was an error setting notification channel to: ${channelName}`,
 				flags: MessageFlags.Ephemeral,

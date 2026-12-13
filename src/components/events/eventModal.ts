@@ -24,29 +24,29 @@ export async function buildEventModal(
 	const startDateText =
 		event && event.scheduledStartAt
 			? event.scheduledStartAt
-					.toLocaleString('en-US', {
-						timeZone: 'America/Chicago',
-						month: 'numeric',
-						day: 'numeric',
-						year: 'numeric',
-						hour: 'numeric',
-						minute: 'numeric',
-					})
-					.replace(',', ' ')
+				.toLocaleString('en-US', {
+					timeZone: 'America/Chicago',
+					month: 'numeric',
+					day: 'numeric',
+					year: 'numeric',
+					hour: 'numeric',
+					minute: 'numeric',
+				})
+				.replace(',', ' ')
 			: '';
 
 	const endDateText =
 		event && event.scheduledEndAt
 			? event.scheduledEndAt
-					.toLocaleString('en-US', {
-						timeZone: 'America/Chicago',
-						month: 'numeric',
-						day: 'numeric',
-						year: 'numeric',
-						hour: 'numeric',
-						minute: 'numeric',
-					})
-					.replace(',', ' ')
+				.toLocaleString('en-US', {
+					timeZone: 'America/Chicago',
+					month: 'numeric',
+					day: 'numeric',
+					year: 'numeric',
+					hour: 'numeric',
+					minute: 'numeric',
+				})
+				.replace(',', ' ')
 			: '';
 
 	const eventNameInput = new TextInputBuilder()

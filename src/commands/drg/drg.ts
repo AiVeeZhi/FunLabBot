@@ -15,9 +15,9 @@ let deepDiveJson: DeepDiveResponse | null = null;
 
 const data = new SlashCommandBuilder()
 	.setName('drg')
-	.setDescription("Get Deep Rock Galactic related info")
+	.setDescription('Get Deep Rock Galactic related info')
 	.addSubcommand((subcommand) =>
-		subcommand.setName('deepdives').setDescription("Gets current week's deepdives"),
+		subcommand.setName('deepdives').setDescription('Gets current week\'s deepdives'),
 	)
 	.addSubcommand((subcommand) =>
 		subcommand.setName('rocknstone').setDescription('ROCK AND STONE'),
@@ -81,35 +81,36 @@ const command: Command = {
 		const subcommand = interaction.options.getSubcommand();
 
 		switch (subcommand) {
-			case 'deepdives': {
-				if (!deepDiveJson) {
+		case 'deepdives': {
+			if (!deepDiveJson) {
+				deepDiveJson = await getDeepDives();
+			}
+			else {
+				const deepDiveEndTime = new Date(deepDiveJson.endTime);
+				if (Date.now() > deepDiveEndTime.getTime()) {
+					console.log('Deep Dives has reset, retrieving latest info');
 					deepDiveJson = await getDeepDives();
-				} else {
-					const deepDiveEndTime = new Date(deepDiveJson.endTime);
-					if (Date.now() > deepDiveEndTime.getTime()) {
-						console.log('Deep Dives has reset, retrieving latest info');
-						deepDiveJson = await getDeepDives();
-					}
 				}
-				const components = sendDeepDive(deepDiveJson);
-				await interaction.editReply({
-					components,
-					flags: MessageFlags.IsComponentsV2,
-				});
-				break;
 			}
-			case 'rocknstone': {
-				if (!salutesJson) salutesJson = await getSalutes();
-				const reply = getRandomValue(salutesJson);
-				await interaction.editReply(`${reply}`);
-				break;
-			}
-			case 'trivia': {
-				if (!triviaJson) triviaJson = await getTrivia();
-				const reply = getRandomValue(triviaJson);
-				await interaction.editReply(`${reply}`);
-				break;
-			}
+			const components = sendDeepDive(deepDiveJson);
+			await interaction.editReply({
+				components,
+				flags: MessageFlags.IsComponentsV2,
+			});
+			break;
+		}
+		case 'rocknstone': {
+			if (!salutesJson) salutesJson = await getSalutes();
+			const reply = getRandomValue(salutesJson);
+			await interaction.editReply(`${reply}`);
+			break;
+		}
+		case 'trivia': {
+			if (!triviaJson) triviaJson = await getTrivia();
+			const reply = getRandomValue(triviaJson);
+			await interaction.editReply(`${reply}`);
+			break;
+		}
 		}
 	},
 };

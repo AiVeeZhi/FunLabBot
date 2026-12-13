@@ -36,7 +36,8 @@ if (fs.existsSync(folderPath)) {
 
 			if (command && 'data' in command && 'execute' in command) {
 				client.commands.set(command.data.name, command);
-			} else {
+			}
+			else {
 				console.log(
 					`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`,
 				);
@@ -60,7 +61,8 @@ if (fs.existsSync(eventsPath)) {
 				client.once(event.name, (...args: unknown[]) =>
 					(event.execute as (...a: unknown[]) => void)(...args),
 				);
-			} else {
+			}
+			else {
 				client.on(event.name, (...args: unknown[]) =>
 					(event.execute as (...a: unknown[]) => void)(...args),
 				);

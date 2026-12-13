@@ -26,7 +26,8 @@ const event: BotEvent<Events.GuildScheduledEventUpdate> = {
 				newEvent,
 				channel as TextChannel | NewsChannel,
 			);
-		} else {
+		}
+		else {
 			console.log(
 				`Could not find an appropriate announcement channel for guild: ${newEvent.guild.name}`,
 			);

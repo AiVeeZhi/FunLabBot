@@ -29,7 +29,8 @@ for (const folder of commandFolders) {
 
 		if (command && 'data' in command && 'execute' in command) {
 			commands.push(command.data.toJSON());
-		} else {
+		}
+		else {
 			console.log(
 				`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`,
 			);
@@ -49,7 +50,8 @@ const rest = new REST().setToken(BOT_TOKEN);
 		)) as unknown[];
 
 		console.log(`Successfully reloaded ${data.length} application (/) commands.`);
-	} catch (error) {
+	}
+	catch (error) {
 		console.error(error);
 	}
 })();

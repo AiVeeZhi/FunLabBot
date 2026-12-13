@@ -52,21 +52,24 @@ const event: BotEvent<Events.InteractionCreate> = {
 
 			try {
 				await command.execute(interaction);
-			} catch (error) {
+			}
+			catch (error) {
 				console.error(error);
 				if (interaction.replied || interaction.deferred) {
 					await interaction.followUp({
 						content: 'There was an error while executing this command!',
 						flags: MessageFlags.Ephemeral,
 					});
-				} else {
+				}
+				else {
 					await interaction.reply({
 						content: 'There was an error while executing this command!',
 						flags: MessageFlags.Ephemeral,
 					});
 				}
 			}
-		} else if (interaction.isModalSubmit()) {
+		}
+		else if (interaction.isModalSubmit()) {
 			if (
 				interaction.customId.startsWith('editEventModal') ||
 				interaction.customId === 'createEventModal'
@@ -114,14 +117,16 @@ const event: BotEvent<Events.InteractionCreate> = {
 							content: `Event **${createdEvent.name}** created successfully!`,
 							flags: MessageFlags.Ephemeral,
 						});
-					} catch (error) {
+					}
+					catch (error) {
 						console.error(error);
 						await interaction.reply({
 							content: 'Error creating event.',
 							flags: MessageFlags.Ephemeral,
 						});
 					}
-				} else if (interaction.customId.startsWith('editEventModal')) {
+				}
+				else if (interaction.customId.startsWith('editEventModal')) {
 					try {
 						const eventId = interaction.customId.split('_')[1];
 						const existingEvent = await getServerEventById(interaction, eventId);
@@ -145,7 +150,8 @@ const event: BotEvent<Events.InteractionCreate> = {
 							content: `Event **${existingEvent.name}** updated successfully!`,
 							flags: MessageFlags.Ephemeral,
 						});
-					} catch (error) {
+					}
+					catch (error) {
 						console.error(error);
 						await interaction.reply({
 							content: 'Error updating event.',

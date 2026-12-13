@@ -8,7 +8,8 @@ export async function getDeepDives(): Promise<DeepDiveResponse> {
 		const endpoint = '/v1/deepdives';
 		const response = await axios.get<DeepDiveResponse>(`${BASE_URL}${endpoint}`);
 		return response.data;
-	} catch (error) {
+	}
+	catch (error) {
 		console.error('Error fetching data: ', error);
 		throw error;
 	}
@@ -19,7 +20,8 @@ export async function getSalutes(): Promise<DRGListResponse> {
 		const endpoint = '/v1/salutes';
 		const response = await axios.get<DRGListResponse>(`${BASE_URL}${endpoint}`);
 		return response.data;
-	} catch (error) {
+	}
+	catch (error) {
 		console.error('Error fetching data: ', error);
 		throw error;
 	}
@@ -30,7 +32,8 @@ export async function getTrivia(): Promise<DRGListResponse> {
 		const endpoint = '/v1/trivia';
 		const response = await axios.get<DRGListResponse>(`${BASE_URL}${endpoint}`);
 		return response.data;
-	} catch (error) {
+	}
+	catch (error) {
 		console.error('Error fetching data: ', error);
 		throw error;
 	}

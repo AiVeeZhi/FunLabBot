@@ -17,7 +17,8 @@ export async function getServerEvents(
 	}
 	try {
 		return await guild.scheduledEvents.fetch();
-	} catch (error) {
+	}
+	catch (error) {
 		console.error('Error fetching scheduled events', error);
 		return null;
 	}
@@ -35,7 +36,8 @@ export async function getServerEventById(
 	}
 	try {
 		return await guild.scheduledEvents.fetch(eventId);
-	} catch (error) {
+	}
+	catch (error) {
 		console.error('Error fetching scheduled event', error);
 		return null;
 	}

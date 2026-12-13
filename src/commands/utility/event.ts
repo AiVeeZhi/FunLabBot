@@ -68,7 +68,8 @@ async function startEventActionFlow(
 		if (i.isStringSelectMenu() && i.customId === 'eventScheduleSelect') {
 			selectedEventId = (i as StringSelectMenuInteraction).values[0];
 			await i.deferUpdate();
-		} else if (
+		}
+		else if (
 			i.isButton() &&
 			(i.customId === 'editEventButton' || i.customId === 'cancelEventButton')
 		) {
@@ -86,7 +87,8 @@ async function startEventActionFlow(
 				await (i as ButtonInteraction).showModal(modal);
 				await interaction.deleteReply();
 				collector.stop();
-			} else if (i.customId === 'cancelEventButton') {
+			}
+			else if (i.customId === 'cancelEventButton') {
 				const guild = interaction.client.guilds.cache.get(interaction.guildId ?? '');
 				if (guild) {
 					try {
@@ -97,7 +99,8 @@ async function startEventActionFlow(
 							components: [],
 						});
 						collector.stop('deleted');
-					} catch (error) {
+					}
+					catch (error) {
 						console.error('Error cancelling event', error);
 						await i.reply({
 							content: 'There was an error cancelling the event.',
@@ -106,7 +109,8 @@ async function startEventActionFlow(
 					}
 				}
 			}
-		} else if (i.isButton() && i.customId === 'cancelButton') {
+		}
+		else if (i.isButton() && i.customId === 'cancelButton') {
 			await i.deferUpdate();
 			collector.stop('cancelled');
 		}
@@ -118,7 +122,8 @@ async function startEventActionFlow(
 				content: 'Event selection cancelled',
 				components: [],
 			});
-		} else if (reason === 'time') {
+		}
+		else if (reason === 'time') {
 			await interaction.editReply({
 				content: 'Event selection timed out',
 				components: [],
@@ -133,19 +138,19 @@ const command: Command = {
 	async execute(interaction: ChatInputCommandInteraction): Promise<void> {
 		const subcommand = interaction.options.getSubcommand() as ActionType;
 		switch (subcommand) {
-			case actions.CREATE: {
-				const modal = await buildEventModal(actions.CREATE, interaction);
-				await interaction.showModal(modal);
-				break;
-			}
-			case actions.EDIT: {
-				await startEventActionFlow(interaction, actions.EDIT);
-				break;
-			}
-			case actions.CANCEL: {
-				await startEventActionFlow(interaction, actions.CANCEL);
-				break;
-			}
+		case actions.CREATE: {
+			const modal = await buildEventModal(actions.CREATE, interaction);
+			await interaction.showModal(modal);
+			break;
+		}
+		case actions.EDIT: {
+			await startEventActionFlow(interaction, actions.EDIT);
+			break;
+		}
+		case actions.CANCEL: {
+			await startEventActionFlow(interaction, actions.CANCEL);
+			break;
+		}
 		}
 	},
 };

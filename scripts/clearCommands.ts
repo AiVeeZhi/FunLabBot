@@ -14,7 +14,8 @@ const rest = new REST().setToken(BOT_TOKEN);
 		await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: [] });
 
 		console.log('Successfully deleted all application (/) commands.');
-	} catch (error) {
+	}
+	catch (error) {
 		console.error(error);
 	}
 })();
